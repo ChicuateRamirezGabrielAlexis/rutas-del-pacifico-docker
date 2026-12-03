@@ -1,0 +1,84 @@
+services:
+  apacheyphp:
+    build: 
+      context: ./
+      dockerfile: Dockerfile
+    container_name: lisi_apacheyphp
+    ports:
+      - "80:80" 
+      - "443:443"                # único puerto publicado
+    volumes:
+      - ./html:/var/www/html    # opcional: editar HTML sin reconstruir
+      - ./html:/home/debian/public_html
+    restart: always
+    networks:
+      - lisi_network
+    depends_on:
+      - mysql
+  
+  proftpd:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: lisi_proftpd
+    restart: always
+    ports:
+      - "21:21"
+      - "30000-30009:30000-30009"
+    volumes:
+      - ./html:/home/debian/public_html
+      - ./proftpd.conf:/etc/proftpd/proftpd.conf:ro
+      - ./ftpusers:/etc/proftpd/ftpusers:ro
+    networks:
+      - lisi_network
+  mysql:
+    image: mysql:8.2.0
+    container_name: lisi_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: debian
+      MYSQL_DATABASE: debian
+      MYSQL_USER: debian
+      MYSQL_PASSWORD: debian
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+    networks:
+      - lisi_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: lisi_phpmyadmin
+    restart: always
+    ports:
+      - 8080:80
+    environment:
+      - PMA_HOST=mysql
+      - PMA_PORT=3306
+      - PMA_ARBITRARY=1
+      - MYSQL_ROOT_PASSWORD=root
+    depends_on:
+      - mysql
+    networks:
+      - lisi_network
+  sftp:
+    image: atmoz/sftp
+    container_name: lisi_sftp
+    volumes:
+      - ./html:/home/debian/public_html
+      - ./users.conf:/etc/sftp/users.conf:ro
+      - ./ssh-keys/ssh_host_rsa_key:/etc/ssh/ssh_host_rsa_key
+      - ./ssh-keys/ssh_host_ed25519_key:/etc/ssh/ssh_host_ed25519_key
+    ports:
+      - "2222:22"
+    networks:
+      - lisi_network
+    environment:
+      SFTP_USERS: "file:/etc/sftp/users.conf"
+      SFTP_LOGLEVEL: INFO
+    restart: always
+
+networks:
+  lisi_network:
+    driver: bridge

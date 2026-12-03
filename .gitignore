@@ -1,0 +1,10 @@
+# Credenciales, llaves SSH y datos persistentes locales
+html/config/db.php
+.env
+mysql-data/
+ssh-keys/
+ftpusers
+users.conf
+*.log
+.DS_Store
+Thumbs.db
