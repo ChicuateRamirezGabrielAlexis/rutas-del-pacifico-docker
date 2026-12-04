@@ -32,7 +32,21 @@
     mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMobileMenu(false)));
   }
 
-  // 2. Efecto 3D Tilt + Spotlight reactivo al cursor en tarjetas (.tilt-card) y botones magnéticos (.magnetic-btn)
+  // 2. Parallax 3D en Hero + Efecto 3D Tilt + Spotlight en tarjetas (.tilt-card)
+  const heroSection = document.getElementById('inicio');
+  const heroBgImg = document.getElementById('heroBgImg');
+  if (!prefersReduced && hasFinePointer && heroSection && heroBgImg) {
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * -14;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+      heroBgImg.style.transform = `scale(1.06) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    });
+    heroSection.addEventListener('pointerleave', () => {
+      heroBgImg.style.transform = 'scale(1.05) translate3d(0, 0, 0)';
+    });
+  }
+
   if (!prefersReduced && hasFinePointer) {
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {

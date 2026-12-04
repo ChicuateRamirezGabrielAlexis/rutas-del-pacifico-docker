@@ -134,41 +134,39 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
 
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- NAVEGACIÓN PRINCIPAL CON NUEVO LOGOTIPO CORPORATIVO -->
-  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-[#060B14]/95 backdrop-blur border-b border-slate-800/80 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <a href="#inicio" class="flex items-center gap-3 min-w-0" aria-label="Rutas del Pacífico - Inicio">
-        <!-- Nuevo Logotipo Corporativo Arquitectónico RP -->
-        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="64" height="64" rx="14" class="fill-slate-950 dark:fill-slate-800"/>
-          <rect x="2" y="2" width="60" height="60" rx="12" stroke="#E11D48" stroke-opacity="0.35" stroke-width="1.5"/>
-          <path d="M13 47L26 17H43.5C49.5 17 52.8 21.2 50.8 27.6C49.1 33.1 44.3 36 37.5 36H29.5L24.8 47H13Z" fill="#E11D48"/>
-          <path d="M30.2 24.5H39.8C42 24.5 43.1 25.9 42.4 28C41.8 29.8 40.1 30.8 38 30.8H27.6L30.2 24.5Z" class="fill-slate-950 dark:fill-slate-800"/>
-          <path d="M34.5 47L40.5 37.5H51.5L45.5 47H34.5Z" fill="#38BDF8"/>
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.5"/>
+          <path d="M9 28C14 19 21 17 26 20C29 22 31 19 32 13" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="9" cy="28" r="2.6" fill="#F8FAFC"/>
+          <circle cx="32" cy="13" r="2.6" fill="#38BDF8"/>
         </svg>
         <div class="min-w-0">
-          <span class="font-display block text-base sm:text-lg font-bold tracking-tight text-slate-950 dark:text-white leading-none whitespace-nowrap">
-            RUTAS DEL <span class="text-rose-600 dark:text-rose-500">PACÍFICO</span>
+          <span class="font-display block text-base sm:text-lg font-bold tracking-tight text-white leading-none whitespace-nowrap">
+            Rutas del <span class="text-sky-400">Pacífico</span>
           </span>
-          <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <span class="hidden sm:block text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-1 truncate">
             Movilidad Ejecutiva • Logística 24/7
           </span>
         </div>
       </a>
 
-      <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-4 text-[13px] font-medium text-slate-600 dark:text-slate-300">
-        <a href="#inicio" class="whitespace-nowrap hover:text-rose-600 dark:hover:text-rose-400">Inicio</a>
-        <a href="#acerca" class="whitespace-nowrap hover:text-rose-600 dark:hover:text-rose-400">Acerca de</a>
-        <a href="#organigrama" class="whitespace-nowrap hover:text-rose-600 dark:hover:text-rose-400">Organigrama</a>
-        <a href="#identidad" class="whitespace-nowrap hover:text-rose-600 dark:hover:text-rose-400">Misión y Valores</a>
-        <a href="#servicios" class="whitespace-nowrap hover:text-rose-600 dark:hover:text-rose-400">Flota y Servicios</a>
-        <a href="#cotizador" class="whitespace-nowrap hover:text-rose-600 dark:hover:text-rose-400">Cotizador</a>
-        <a href="#contacto" class="whitespace-nowrap hover:text-rose-600 dark:hover:text-rose-400">Contacto</a>
+      <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-5 text-[13px] font-medium text-slate-300">
+        <a href="#inicio" class="whitespace-nowrap hover:text-sky-400">Inicio</a>
+        <a href="#acerca" class="whitespace-nowrap hover:text-sky-400">Acerca de</a>
+        <a href="#organigrama" class="whitespace-nowrap hover:text-sky-400">Organigrama</a>
+        <a href="#identidad" class="whitespace-nowrap hover:text-sky-400">Misión y Valores</a>
+        <a href="#servicios" class="whitespace-nowrap hover:text-sky-400">Flota y Servicios</a>
+        <a href="#cotizador" class="whitespace-nowrap hover:text-sky-400">Cotizador</a>
+        <a href="#contacto" class="whitespace-nowrap hover:text-sky-400">Contacto</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
         <button id="themeToggle" type="button" aria-label="Cambiar modo claro u oscuro" aria-pressed="false"
-                class="btn-tactile p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-rose-500">
+                class="btn-tactile p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-200 hover:border-sky-500">
           <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
           </svg>
@@ -177,12 +175,12 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
           </svg>
         </button>
 
-        <a href="#cotizador" class="magnetic-btn btn-tactile hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">
+        <a href="#cotizador" class="magnetic-btn btn-tactile hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold">
           Cotizar Ahora
         </a>
 
         <button id="mobileMenuBtn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileMenu"
-                class="btn-tactile xl:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                class="btn-tactile xl:hidden p-2 rounded-lg border border-slate-700 text-slate-200">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -191,15 +189,15 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     </div>
 
     <nav id="mobileMenu" aria-label="Navegación móvil" data-open="false"
-         class="mobile-drawer xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
-      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
-        <a href="#inicio" class="py-2 px-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Inicio</a>
-        <a href="#acerca" class="py-2 px-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Acerca de</a>
-        <a href="#organigrama" class="py-2 px-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Organigrama</a>
-        <a href="#identidad" class="py-2 px-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Misión y Valores</a>
-        <a href="#servicios" class="py-2 px-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Flota y Servicios</a>
-        <a href="#cotizador" class="py-2 px-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Cotizador</a>
-        <a href="#contacto" class="py-2 px-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Contacto</a>
+         class="mobile-drawer xl:hidden border-t border-slate-800 bg-[#060B14] px-4 py-3">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-200">
+        <a href="#inicio" class="py-2 px-2 rounded hover:bg-slate-800">Inicio</a>
+        <a href="#acerca" class="py-2 px-2 rounded hover:bg-slate-800">Acerca de</a>
+        <a href="#organigrama" class="py-2 px-2 rounded hover:bg-slate-800">Organigrama</a>
+        <a href="#identidad" class="py-2 px-2 rounded hover:bg-slate-800">Misión y Valores</a>
+        <a href="#servicios" class="py-2 px-2 rounded hover:bg-slate-800">Flota y Servicios</a>
+        <a href="#cotizador" class="py-2 px-2 rounded hover:bg-slate-800">Cotizador</a>
+        <a href="#contacto" class="py-2 px-2 rounded hover:bg-slate-800">Contacto</a>
       </div>
     </nav>
   </header>
@@ -211,60 +209,71 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
   <?php endif; ?>
 
   <main id="main-content">
-    <!-- 1. INICIO: ESCENA 3D ISOMÉTRICA INTERACTIVA (INSPIRADA EN REFERENCIAS 1 Y 2) -->
-    <section id="inicio" class="relative min-h-[640px] lg:min-h-[700px] overflow-hidden bg-slate-200 dark:bg-slate-950 border-b border-slate-300 dark:border-slate-800 flex items-center">
-      <!-- Canvas WebGL 3D a pantalla completa (con respaldo fotográfico si WebGL falla) -->
-      <div id="hero3dContainer" class="absolute inset-0 z-0">
-        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=85"
-             alt="Transporte y logística Rutas del Pacífico"
-             class="w-full h-full object-cover opacity-80" />
+    <!-- 1. INICIO: HERO CINEMÁTICO OSCURO CON PARALLAX 3D AL CURSOR -->
+    <section id="inicio" class="relative min-h-[620px] lg:min-h-[680px] overflow-hidden bg-[#060B14] text-white border-b border-slate-800 flex items-center">
+      <!-- Fotografía realista full-bleed con parallax 3D al mover el cursor -->
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <img id="heroBgImg"
+             src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1800&q=85"
+             alt="Autobús ejecutivo Rutas del Pacífico en autopista"
+             class="hero-bg-3d w-full h-full object-cover scale-105 opacity-45" />
+        <div class="absolute inset-0 bg-[#060B14]/65"></div>
       </div>
 
-      <!-- Tarjeta Editorial Flotante (max-w-[540px] dentro de 680px, estilo Emons) -->
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-16 lg:py-20 pointer-events-none">
-        <div class="pointer-events-auto max-w-[540px] p-6 sm:p-8 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 shadow-2xl">
-          <div class="hero-stagger hero-stagger-1 inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-950 dark:bg-rose-600 text-white text-[11px] font-semibold uppercase tracking-wider mb-4">
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 max-w-[680px]">
+          <span class="hero-stagger hero-stagger-1 inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-5">
             <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-            Corredor 3D en Vivo • Sinaloa, Nayarit y Jalisco
-          </div>
+            Corredor Noroeste y Occidente • Monitoreo Satelital 24/7
+          </span>
 
-          <h1 class="hero-stagger hero-stagger-2 font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.06] tracking-tight text-slate-950 dark:text-white mb-4">
-            TRANSPORTE EJECUTIVO Y LOGÍSTICA DEL PACÍFICO
+          <h1 class="hero-stagger hero-stagger-2 font-display text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight text-white mb-5">
+            Transporte ejecutivo y logística de precisión en el Pacífico
           </h1>
 
-          <p class="hero-stagger hero-stagger-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          <p class="hero-stagger hero-stagger-3 text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
             Operamos transporte ejecutivo, primera clase, paquetería empresarial y renta privada de unidades entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara con monitoreo satelital 24/7.
           </p>
 
-          <div class="hero-stagger hero-stagger-4 flex flex-wrap gap-3 mb-5">
-            <a href="#cotizador" class="magnetic-btn btn-tactile px-5 py-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">
+          <div class="hero-stagger hero-stagger-4 flex flex-wrap gap-3">
+            <a href="#cotizador" class="magnetic-btn btn-tactile px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold">
               Cotizar con Envío a Correo
             </a>
-            <a href="#red-en-vivo" class="magnetic-btn btn-tactile px-5 py-3 rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-sm font-semibold border border-slate-700">
+            <a href="#red-en-vivo" class="magnetic-btn btn-tactile px-6 py-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-white text-sm font-semibold border border-slate-700">
               Ver Mapa de Operaciones
             </a>
           </div>
-
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">
-            Mueve el cursor para inclinar la cámara 3D o cambia de vista abajo.
-          </p>
         </div>
 
-        <!-- Dock inferior de control 3D (Corredor / Hub Logístico / Escáner Telemetría) -->
-        <div class="pointer-events-auto mt-6 inline-flex flex-wrap gap-2 p-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 shadow-lg"
-             role="group" aria-label="Selector de vista de cámara 3D">
-          <button type="button" data-mode="corredor" aria-pressed="true"
-                  class="scene3d-mode-btn btn-tactile px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white">
-            01 · Corredor Pacífico 3D
-          </button>
-          <button type="button" data-mode="hub" aria-pressed="false"
-                  class="scene3d-mode-btn btn-tactile px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200">
-            02 · Terminal y Hub Logístico
-          </button>
-          <button type="button" data-mode="telemetria" aria-pressed="false"
-                  class="scene3d-mode-btn btn-tactile px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200">
-            03 · Escáner Telemetría GPS
-          </button>
+        <!-- Panel HUD de Telemetría 3D reactivo al cursor -->
+        <div class="lg:col-span-5 tilt-stage">
+          <div class="tilt-card p-6 rounded-2xl bg-slate-900/90 border border-slate-700/80 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Telemetría en Vivo</span>
+              <span class="text-xs font-semibold text-emerald-400">● 45 Unidades Activas</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <span class="text-slate-400 block">Puntualidad</span>
+                <strong class="num-tabular text-xl text-white">98.4%</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <span class="text-slate-400 block">Cobertura</span>
+                <strong class="num-tabular text-xl text-sky-400">5 Ciudades</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <span class="text-slate-400 block">Capacidad Máx.</span>
+                <strong class="num-tabular text-lg text-white">46 Plazas</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <span class="text-slate-400 block">Carga Logística</span>
+                <strong class="num-tabular text-lg text-white">14.5 Ton</strong>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Pasa el cursor sobre esta tarjeta para ver la perspectiva 3D y consulta las unidades reales abajo.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -931,7 +940,6 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     </button>
   </div>
 
-  <script type="module" src="assets/scene3d.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
