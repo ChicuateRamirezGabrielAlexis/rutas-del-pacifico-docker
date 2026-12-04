@@ -74,6 +74,29 @@ try {
         exit;
     }
 
+    if ($action === 'chat') {
+        $usuario = trim((string)($input['nombre_usuario'] ?? ''));
+        $tema    = trim((string)($input['tema'] ?? 'Consulta general'));
+        $mensaje = trim((string)($input['mensaje'] ?? ''));
+
+        if ($usuario === '' || $mensaje === '') {
+            echo json_encode(['ok' => false, 'error' => 'Ingresa tu nombre y tu mensaje para iniciar el chat.']);
+            exit;
+        }
+
+        $ins = $pdo->prepare('INSERT INTO consultas_chat (nombre_usuario, tema, mensaje) VALUES (?, ?, ?)');
+        $ins->execute([$usuario, $tema ?: 'Consulta general', $mensaje]);
+
+        echo json_encode([
+            'ok' => true,
+            'usuario' => $usuario,
+            'tema' => $tema ?: 'Consulta general',
+            'mensaje' => $mensaje,
+            'respuesta' => "Gracias {$usuario}, tu consulta sobre \"{$tema}\" quedó guardada en MySQL. Un asesor de Rutas del Pacífico te responderá en breve."
+        ]);
+        exit;
+    }
+
     echo json_encode(['ok' => false, 'error' => 'Acción no reconocida']);
 } catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) {

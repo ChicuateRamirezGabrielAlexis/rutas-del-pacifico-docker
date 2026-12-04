@@ -8,12 +8,16 @@ function e(string $v): string {
 
 $rutas = [];
 $terminales = [];
+$miembros = [];
+$chats = [];
 $dbError = '';
 
 try {
     $pdo = getDb();
     $rutas = $pdo->query('SELECT * FROM rutas WHERE activa = 1 ORDER BY id ASC')->fetchAll();
     $terminales = $pdo->query('SELECT * FROM terminales ORDER BY id ASC')->fetchAll();
+    $miembros = $pdo->query('SELECT * FROM miembros WHERE activo = 1 ORDER BY id ASC')->fetchAll();
+    $chats = $pdo->query('SELECT * FROM consultas_chat ORDER BY id DESC LIMIT 10')->fetchAll();
 } catch (Throwable $ex) {
     $dbError = $ex->getMessage();
 }
@@ -32,13 +36,26 @@ try {
 
   <!-- Barra de navegación -->
   <header class="sticky top-0 z-50 bg-slate-900 text-white border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <a href="#inicio" class="text-xl font-bold tracking-tight text-sky-400">Rutas del <span class="text-white">Pacífico</span></a>
-      <nav class="flex flex-wrap gap-5 text-sm font-medium text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3">
+        <svg class="w-10 h-10 text-sky-400 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo Rutas del Pacífico">
+          <rect width="48" height="48" rx="10" fill="#0EA5E9" fill-opacity="0.15" stroke="#38BDF8" stroke-width="2"/>
+          <path d="M10 31C15 24 21 22 27 25C31 27 35 25 38 19" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="14" cy="31" r="3" fill="#FFFFFF"/>
+          <circle cx="36" cy="19" r="3" fill="#38BDF8"/>
+        </svg>
+        <div>
+          <span class="block text-lg font-bold tracking-tight text-sky-400 leading-none">Rutas del <span class="text-white">Pacífico</span></span>
+          <span class="block text-[11px] text-slate-400 mt-0.5">Puntualidad y seguridad en cada kilómetro</span>
+        </div>
+      </a>
+      <nav class="flex flex-wrap gap-4 text-sm font-medium text-slate-300">
         <a href="#inicio" class="hover:text-sky-400 transition">Inicio</a>
         <a href="#acerca" class="hover:text-sky-400 transition">Acerca de</a>
+        <a href="#organigrama" class="hover:text-sky-400 transition">Organigrama</a>
         <a href="#identidad" class="hover:text-sky-400 transition">Misión, Visión y Valores</a>
-        <a href="#rutas" class="hover:text-sky-400 transition">Rutas y Boletos</a>
+        <a href="#rutas" class="hover:text-sky-400 transition">Servicios y Rutas</a>
+        <a href="#chat" class="hover:text-sky-400 transition">Chat</a>
         <a href="#contacto" class="hover:text-sky-400 transition">Contacto</a>
       </nav>
     </div>
@@ -104,6 +121,26 @@ try {
           <p class="text-3xl font-bold text-sky-600">24/7</p>
           <p class="text-sm text-slate-600 mt-1">Centro de control y rastreo</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.5 ORGANIGRAMA (MYSQL: miembros) -->
+  <section id="organigrama" class="py-16 px-4 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2 text-center">Organigrama Institucional</h2>
+      <p class="text-sm text-slate-600 text-center mb-10">Estructura directiva y operativa cargada dinámicamente desde MySQL.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <?php foreach ($miembros as $m): ?>
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sky-100 text-sky-800 mb-3">
+              <?= e($m['departamento']) ?>
+            </span>
+            <h3 class="text-base font-bold text-slate-900"><?= e($m['nombre']) ?></h3>
+            <p class="text-sm text-sky-700 font-medium mt-0.5"><?= e($m['puesto']) ?></p>
+            <p class="text-xs text-slate-500 mt-2"><?= e($m['correo']) ?></p>
+          </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
@@ -215,6 +252,45 @@ try {
     </div>
   </section>
 
+  <!-- 4.5 ÁREA DE CHAT EN LÍNEA (MYSQL: consultas_chat) -->
+  <section id="chat" class="py-16 px-4 bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2 text-center">Área de Chat y Atención en Línea</h2>
+      <p class="text-sm text-slate-600 text-center mb-8">Envía tu consulta en tiempo real; cada mensaje se almacena en la tabla <code>consultas_chat</code> de MySQL.</p>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6 max-h-72 overflow-y-auto space-y-3" id="chatHistorial">
+        <?php if (empty($chats)): ?>
+          <p class="text-xs text-slate-500 text-center py-4" id="chatVacio">Aún no hay mensajes. ¡Escribe tu primera consulta!</p>
+        <?php else: ?>
+          <?php foreach (array_reverse($chats) as $c): ?>
+            <div class="bg-white p-3 rounded-lg border border-slate-200 text-sm">
+              <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                <strong class="text-slate-800"><?= e($c['nombre_usuario']) ?></strong>
+                <span class="px-2 py-0.5 bg-sky-50 text-sky-700 rounded"><?= e($c['tema']) ?></span>
+              </div>
+              <p class="text-slate-700"><?= e($c['mensaje']) ?></p>
+            </div>
+          <?php endforeach; ?>
+        <?php endif; ?>
+      </div>
+
+      <form id="formChat" class="grid sm:grid-cols-3 gap-3 bg-slate-50 p-5 rounded-xl border border-slate-200">
+        <input type="text" name="nombre_usuario" required placeholder="Tu nombre" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white" />
+        <select name="tema" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+          <option value="Rutas y Horarios">Rutas y Horarios</option>
+          <option value="Boletos y Tarifas">Boletos y Tarifas</option>
+          <option value="Equipaje y Paquetería">Equipaje y Paquetería</option>
+          <option value="Soporte General">Soporte General</option>
+        </select>
+        <button type="submit" class="py-2 px-4 bg-sky-600 hover:bg-sky-500 text-white font-semibold rounded-lg text-sm transition">
+          Enviar al Chat
+        </button>
+        <input type="text" name="mensaje" required placeholder="Escribe tu mensaje o pregunta aquí..." class="sm:col-span-3 px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white" />
+      </form>
+      <div id="msgChat" class="mt-3 text-sm hidden p-3 rounded-lg"></div>
+    </div>
+  </section>
+
   <!-- 5. CONTACTO Y TERMINALES -->
   <section id="contacto" class="py-16 px-4 bg-slate-900 text-white">
     <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
@@ -307,6 +383,36 @@ try {
         this.reset();
       } else {
         box.classList.add('bg-red-900', 'text-red-200');
+        box.textContent = json.error;
+      }
+    });
+
+    // Chat en línea vía API (guarda en consultas_chat)
+    document.getElementById('formChat').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+      data.action = 'chat';
+      const box = document.getElementById('msgChat');
+      const res = await fetch('api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const json = await res.json();
+      box.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+      if (json.ok) {
+        const vacio = document.getElementById('chatVacio');
+        if (vacio) vacio.remove();
+        const hist = document.getElementById('chatHistorial');
+        const item = document.createElement('div');
+        item.className = 'bg-white p-3 rounded-lg border border-slate-200 text-sm';
+        item.innerHTML = `<div class="flex items-center justify-between text-xs text-slate-500 mb-1"><strong class="text-slate-800"></strong><span class="px-2 py-0.5 bg-sky-50 text-sky-700 rounded"></span></div><p class="text-slate-700"></p>`;
+        item.querySelector('strong').textContent = json.usuario;
+        item.querySelector('span').textContent = json.tema;
+        item.querySelector('p').textContent = json.mensaje;
+        hist.appendChild(item);
+        hist.scrollTop = hist.scrollHeight;
+        box.classList.add('bg-emerald-100', 'text-emerald-800');
+        box.textContent = json.respuesta;
+        this.reset();
+      } else {
+        box.classList.add('bg-red-100', 'text-red-800');
         box.textContent = json.error;
       }
     });
