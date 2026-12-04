@@ -465,5 +465,5 @@ try {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    jsonOut(['ok' => false, 'error' => 'Error interno del servidor'], 500);
+    jsonOut(['ok' => false, 'error' => 'Error interno del servidor: ' . $e->getMessage()], 500);
 }
