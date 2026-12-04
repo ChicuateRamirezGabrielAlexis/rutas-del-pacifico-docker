@@ -142,9 +142,9 @@
     document.querySelectorAll('button.corridor-hub-btn').forEach((b) => {
       const active = b.dataset.hub === key;
       b.setAttribute('aria-pressed', String(active));
-      b.classList.toggle('bg-rose-600', active);
+      b.classList.toggle('bg-sky-600', active);
       b.classList.toggle('text-white', active);
-      b.classList.toggle('border-rose-600', active);
+      b.classList.toggle('border-sky-600', active);
       b.classList.toggle('bg-slate-900', !active);
       b.classList.toggle('text-slate-200', !active);
       b.classList.toggle('border-slate-700', !active);
@@ -163,12 +163,12 @@
       const dep = btn.dataset.dep;
       orgBtns.forEach((b) => {
         b.setAttribute('aria-pressed', 'false');
-        b.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+        b.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
         b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
       });
       btn.setAttribute('aria-pressed', 'true');
       btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
-      btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+      btn.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
 
       orgCards.forEach((card) => {
         const match = dep === 'ALL' || card.dataset.dep === dep;
@@ -310,11 +310,11 @@
     btn.addEventListener('click', () => {
       if (mapaFrame && btn.dataset.mapUrl) mapaFrame.src = btn.dataset.mapUrl;
       mapBtns.forEach((b) => {
-        b.classList.remove('bg-rose-600', 'text-white');
+        b.classList.remove('bg-sky-600', 'text-white');
         b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
       });
       btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
-      btn.classList.add('bg-rose-600', 'text-white');
+      btn.classList.add('bg-sky-600', 'text-white');
     });
   });
 
@@ -374,10 +374,10 @@
     const div = document.createElement('div');
     const isClient = sender === 'cliente';
     div.className = isClient
-      ? 'chat-bubble-enter ml-6 p-3 rounded-lg bg-rose-600 text-white'
+      ? 'chat-bubble-enter ml-6 p-3 rounded-lg bg-sky-600 text-white'
       : 'chat-bubble-enter mr-6 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200';
     const strong = document.createElement('strong');
-    strong.className = isClient ? 'block text-rose-100 mb-0.5' : 'block text-rose-600 dark:text-sky-400 mb-0.5';
+    strong.className = isClient ? 'block text-sky-100 mb-0.5' : 'block text-sky-600 dark:text-sky-400 mb-0.5';
     strong.textContent = author;
     const p = document.createElement('p');
     p.textContent = text;

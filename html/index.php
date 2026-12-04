@@ -102,7 +102,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Rutas del Pacífico: transporte ejecutivo, primera clase, paquetería empresarial y renta privada de unidades entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara con monitoreo satelital 24/7." />
   <title>Rutas del Pacífico | Transporte Ejecutivo y Logística 3D</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M12 46L26 18H44C50 18 53 22 51 28C49 34 44 36 37 36H29L24 46H12Z' fill='%23e11d48'/%3E%3Cpath d='M30 25H40C42 25 43 26.5 42.3 28.5C41.7 30.2 40 31 38 31H27.5L30 25Z' fill='%230b1220'/%3E%3Cpath d='M35 46L41 37H52L46 46H35Z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23060b14'/%3E%3Cpath d='M9 28C14 19 21 17 26 20C29 22 31 19 32 13' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='9' cy='28' r='2.8' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='13' r='2.8' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <script>
     (function () {
       var saved = localStorage.getItem('rp_theme');
@@ -118,8 +118,8 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Poppins', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'Poppins', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -127,7 +127,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/motion.css" />
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
@@ -209,70 +209,162 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
   <?php endif; ?>
 
   <main id="main-content">
-    <!-- 1. INICIO: HERO CINEMÁTICO OSCURO CON PARALLAX 3D AL CURSOR -->
-    <section id="inicio" class="relative min-h-[620px] lg:min-h-[680px] overflow-hidden bg-[#060B14] text-white border-b border-slate-800 flex items-center">
-      <!-- Fotografía realista full-bleed con parallax 3D al mover el cursor -->
-      <div class="absolute inset-0 z-0 overflow-hidden">
-        <img id="heroBgImg"
-             src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1800&q=85"
-             alt="Autobús ejecutivo Rutas del Pacífico en autopista"
-             class="hero-bg-3d w-full h-full object-cover scale-105 opacity-45" />
-        <div class="absolute inset-0 bg-[#060B14]/65"></div>
-      </div>
+    <!-- 1. INICIO: EXPERIENCIA SCROLLYTELLING 3D EN 5 ACTOS (400vh STICKY) -->
+    <section id="inicio" class="relative h-[400vh] bg-[#060B14] text-white border-b border-slate-800"
+             data-active-act="0" data-render-engine="boot" aria-label="Experiencia interactiva 3D Rutas del Pacífico">
+      <div id="scrollyViewport" class="sticky top-[60px] h-[calc(100dvh-60px)] w-full overflow-hidden">
+        <!-- Host del lienzo WebGL Three.js / Fallback Canvas 2D HD -->
+        <div id="scrollyCanvasHost" class="absolute inset-0 z-0"></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 max-w-[680px]">
-          <span class="hero-stagger hero-stagger-1 inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-5">
-            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-            Corredor Noroeste y Occidente • Monitoreo Satelital 24/7
-          </span>
-
-          <h1 class="hero-stagger hero-stagger-2 font-display text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight text-white mb-5">
-            Transporte ejecutivo y logística de precisión en el Pacífico
-          </h1>
-
-          <p class="hero-stagger hero-stagger-3 text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
-            Operamos transporte ejecutivo, primera clase, paquetería empresarial y renta privada de unidades entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara con monitoreo satelital 24/7.
-          </p>
-
-          <div class="hero-stagger hero-stagger-4 flex flex-wrap gap-3">
-            <a href="#cotizador" class="magnetic-btn btn-tactile px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold">
-              Cotizar con Envío a Correo
-            </a>
-            <a href="#red-en-vivo" class="magnetic-btn btn-tactile px-6 py-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-white text-sm font-semibold border border-slate-700">
-              Ver Mapa de Operaciones
-            </a>
+        <!-- HUD Superior Minimalista (telemetría + contador de acto + progreso) -->
+        <div class="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between gap-3 text-[11px] font-semibold tracking-wider uppercase">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#060B14]/80 text-sky-400 border border-slate-700/80 backdrop-blur max-w-full truncate">
+            <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+            <span id="scrollyTelemetryTag" class="num-tabular truncate">GPS 24/7 • CORREDOR PACÍFICO • 98.4% PUNTUALIDAD</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#060B14]/80 text-slate-200 border border-slate-700/80 backdrop-blur num-tabular shrink-0">
+            <span id="scrollyActCounter">ACTO 01 / 05</span>
+            <span class="w-20 h-1 rounded-full bg-slate-700 overflow-hidden">
+              <span id="scrollyProgressBar" class="block h-full bg-sky-400 origin-left" style="transform: scaleX(0.2);"></span>
+            </span>
+            <span id="scrollyEngineBadge" class="text-[10px] text-sky-400">3D</span>
           </div>
         </div>
 
-        <!-- Panel HUD de Telemetría 3D reactivo al cursor -->
-        <div class="lg:col-span-5 tilt-stage">
-          <div class="tilt-card p-6 rounded-2xl bg-slate-900/90 border border-slate-700/80 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Telemetría en Vivo</span>
-              <span class="text-xs font-semibold text-emerald-400">● 45 Unidades Activas</span>
+        <!-- Capas Narrativas de los 5 Actos -->
+        <div class="absolute inset-0 z-10 pointer-events-none flex items-start sm:items-center pt-16 sm:pt-0">
+          <div class="max-w-7xl mx-auto w-full px-4 sm:px-6">
+            <div class="relative min-h-[260px] sm:min-h-[300px]">
+
+              <!-- ACTO 01 (0%-20%): Panorámica en carretera -->
+              <div class="scrolly-act max-w-[540px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/80 dark:bg-[#060B14]/85 border border-slate-700/70 backdrop-blur"
+                   data-act="0" data-active="true" aria-hidden="false">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">01 • Corredor del Pacífico</span>
+                <h1 class="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.08] tracking-tight text-white mb-3">
+                  Transporte ejecutivo y logística de precisión
+                </h1>
+                <p class="text-slate-300 text-xs sm:text-base leading-relaxed mb-5">
+                  Operamos transporte ejecutivo, primera clase, paquetería empresarial y renta privada de unidades entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara con monitoreo satelital 24/7.
+                </p>
+                <div class="flex flex-wrap gap-2.5">
+                  <a href="#cotizador" class="magnetic-btn btn-tactile px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold">
+                    Cotizar con Envío a Correo
+                  </a>
+                  <a href="#red-en-vivo" class="magnetic-btn btn-tactile px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold border border-slate-700">
+                    Ver Mapa de Operaciones
+                  </a>
+                </div>
+              </div>
+
+              <!-- ACTO 02 (20%-40%): Modo Rayos X / Holograma Wireframe Cian -->
+              <div class="scrolly-act max-w-[500px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/85 border border-sky-400/40 backdrop-blur"
+                   data-act="1" data-active="false" aria-hidden="true">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">02 • Escáner Telemetría Wireframe</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-3">
+                  VISIBILIDAD TOTAL DE CARGA Y RUTA
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+                  Sensores internos de temperatura, carga sellada y enlace GPS satelital reportan el estado de cada unidad en tiempo real a nuestro centro de control en Mazatlán.
+                </p>
+                <div class="grid grid-cols-3 gap-2 text-[11px] num-tabular">
+                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
+                    <span class="block text-slate-400">Enlace</span>
+                    <strong class="text-sky-400">GPS 24/7</strong>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
+                    <span class="block text-slate-400">Sensores</span>
+                    <strong class="text-white">Térmicos</strong>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
+                    <span class="block text-slate-400">Flota</span>
+                    <strong class="text-emerald-400">Euro VI</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ACTO 03 (40%-60%): Zoom interior hacia Código QR -->
+              <div class="scrolly-act max-w-[480px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/85 border border-sky-400/50 backdrop-blur"
+                   data-act="2" data-active="false" aria-hidden="true">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">03 • Trazabilidad Digital QR</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-3">
+                  Folio RP-2026-8419 verificado en MySQL
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+                  Cada guía y boleto cuenta con código QR digital auditable desde la recolección hasta la entrega final con peso, temperatura y destino sincronizados.
+                </p>
+                <div class="grid grid-cols-2 gap-2 text-xs num-tabular">
+                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
+                    <span class="text-slate-400 block text-[10px]">PESO CARGA</span>
+                    <strong class="text-white">1,480 kg</strong>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
+                    <span class="text-slate-400 block text-[10px]">TEMPERATURA</span>
+                    <strong class="text-sky-400">18.4 °C</strong>
+                  </div>
+                  <div class="col-span-2 p-2.5 rounded-lg bg-slate-900/90 border border-slate-700 flex justify-between">
+                    <span class="text-slate-400">DESTINO</span>
+                    <strong class="text-emerald-400">Mazatlán → Guadalajara</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ACTO 04 (60%-80%): Maqueta Isométrica Intermodal -->
+              <div class="scrolly-act max-w-[520px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/85 border border-slate-700/80 backdrop-blur"
+                   data-act="3" data-active="false" aria-hidden="true">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">04 • Red Intermodal del Pacífico</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-3">
+                  HUB LOGÍSTICO Y DESPACHO AUTOMATIZADO
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+                  Terminales propias, patio de contenedores y grúa pórtico sincronizados entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara para salidas sin demoras.
+                </p>
+                <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                  <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">Los Mochis</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">Culiacán</span>
+                  <span class="px-2.5 py-1 rounded bg-sky-500 text-slate-950">Mazatlán Hub</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">Tepic</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">Guadalajara</span>
+                </div>
+              </div>
+
+              <!-- ACTO 05 (80%-100%): Primer plano corporativo de flota insignia -->
+              <div class="scrolly-act max-w-[540px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/85 border border-slate-700/80 backdrop-blur"
+                   data-act="4" data-active="false" aria-hidden="true">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">05 • Flota Insignia</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight text-white mb-3">
+                  Tu carga y tu ruta, bajo control total.
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">
+                  Explora nuestras unidades reales con especificaciones de capacidad, consulta rutas activas o genera tu cotización oficial con envío directo a tu correo.
+                </p>
+                <div class="flex flex-wrap gap-2.5">
+                  <a href="#cotizador" class="magnetic-btn btn-tactile px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold">
+                    Ir al Cotizador
+                  </a>
+                  <a href="#servicios" class="magnetic-btn btn-tactile px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold border border-slate-700">
+                    Ver Flota y Capacidades
+                  </a>
+                </div>
+              </div>
+
             </div>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                <span class="text-slate-400 block">Puntualidad</span>
-                <strong class="num-tabular text-xl text-white">98.4%</strong>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                <span class="text-slate-400 block">Cobertura</span>
-                <strong class="num-tabular text-xl text-sky-400">5 Ciudades</strong>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                <span class="text-slate-400 block">Capacidad Máx.</span>
-                <strong class="num-tabular text-lg text-white">46 Plazas</strong>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                <span class="text-slate-400 block">Carga Logística</span>
-                <strong class="num-tabular text-lg text-white">14.5 Ton</strong>
-              </div>
-            </div>
-            <p class="text-[11px] text-slate-400">
-              Pasa el cursor sobre esta tarjeta para ver la perspectiva 3D y consulta las unidades reales abajo.
-            </p>
+          </div>
+        </div>
+
+        <!-- Dock Inferior de Capítulos 01 a 05 (alineado a la izquierda para no chocar con el botón Chat en móvil) -->
+        <div class="absolute bottom-5 inset-x-0 z-20 pointer-events-none px-4 sm:px-6">
+          <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <nav aria-label="Capítulos de la experiencia 3D"
+                 class="pointer-events-auto inline-flex items-center gap-1 p-1 rounded-full bg-[#060B14]/90 border border-slate-700/80 backdrop-blur shadow-xl">
+              <button type="button" data-chapter-btn="0" data-active="true" aria-pressed="true" class="chapter-pill btn-tactile">01 <span class="hidden md:inline">Corredor</span></button>
+              <button type="button" data-chapter-btn="1" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">02 <span class="hidden md:inline">Rayos X</span></button>
+              <button type="button" data-chapter-btn="2" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">03 <span class="hidden md:inline">QR</span></button>
+              <button type="button" data-chapter-btn="3" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">04 <span class="hidden md:inline">Hub</span></button>
+              <button type="button" data-chapter-btn="4" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">05 <span class="hidden md:inline">Flota</span></button>
+            </nav>
+            <span class="hidden lg:inline-flex items-center gap-2 mr-44 text-[11px] uppercase tracking-widest text-slate-400">
+              Desliza para recorrer los 5 actos ↓
+            </span>
           </div>
         </div>
       </div>
@@ -294,7 +386,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
           <div class="flex flex-wrap gap-2" role="group" aria-label="Seleccionar hub del corredor">
             <button type="button" data-hub="mochis" class="corridor-hub-btn btn-tactile px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-200">Los Mochis</button>
             <button type="button" data-hub="culiacan" class="corridor-hub-btn btn-tactile px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-200">Culiacán</button>
-            <button type="button" data-hub="mazatlan" class="corridor-hub-btn btn-tactile px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-600 bg-rose-600 text-white">Mazatlán</button>
+            <button type="button" data-hub="mazatlan" class="corridor-hub-btn btn-tactile px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-600 bg-sky-600 text-white">Mazatlán</button>
             <button type="button" data-hub="tepic" class="corridor-hub-btn btn-tactile px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-200">Tepic</button>
             <button type="button" data-hub="guadalajara" class="corridor-hub-btn btn-tactile px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-200">Guadalajara</button>
           </div>
@@ -327,7 +419,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
 
               <!-- Unidad 1 animada (Ejecutivo) -->
               <g>
-                <circle r="8" fill="#E11D48" stroke="#FFFFFF" stroke-width="2">
+                <circle r="8" fill="#0284C7" stroke="#FFFFFF" stroke-width="2">
                   <animateMotion dur="9s" repeatCount="indefinite" path="M80 78 C170 95 215 130 265 148 C340 176 385 205 440 212 C515 220 565 200 615 218 C675 238 710 246 755 246"/>
                 </circle>
               </g>
@@ -352,8 +444,8 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
               </g>
 
               <g class="cursor-pointer corridor-hub-btn" data-hub="mazatlan">
-                <circle cx="440" cy="212" r="13" fill="#E11D48" fill-opacity="0.35" class="hub-pulse"/>
-                <circle cx="440" cy="212" r="9" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="440" cy="212" r="13" fill="#0284C7" fill-opacity="0.35" class="hub-pulse"/>
+                <circle cx="440" cy="212" r="9" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/>
                 <text x="440" y="186" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Mazatlán (Hub)</text>
               </g>
 
@@ -365,7 +457,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
 
               <g class="cursor-pointer corridor-hub-btn" data-hub="guadalajara">
                 <circle cx="755" cy="246" r="10" fill="#38BDF8" fill-opacity="0.25" class="hub-pulse"/>
-                <circle cx="755" cy="246" r="8" fill="#E11D48" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="755" cy="246" r="8" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
                 <text x="748" y="220" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">Guadalajara</text>
               </g>
             </svg>
@@ -393,7 +485,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
           <!-- Panel de telemetría en vivo del Hub seleccionado -->
           <div class="lg:col-span-4 rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4" aria-live="polite">
             <div class="flex items-center justify-between">
-              <span id="hubCode" class="num-tabular px-2.5 py-1 rounded bg-rose-600 text-white text-xs font-bold">HUB-MZT</span>
+              <span id="hubCode" class="num-tabular px-2.5 py-1 rounded bg-sky-600 text-white text-xs font-bold">HUB-MZT</span>
               <span class="text-xs text-emerald-400 font-semibold">● GPS EN LÍNEA</span>
             </div>
             <h3 id="hubCity" class="font-display text-xl font-bold text-white">Mazatlán, Sinaloa (Matriz)</h3>
@@ -416,7 +508,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
               </div>
             </div>
             <button id="hubQuoteBtn" type="button" data-select-servicio="Primera Clase"
-                    class="btn-elegir-servicio btn-tactile w-full py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">
+                    class="btn-elegir-servicio btn-tactile w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">
               Cotizar desde este Hub
             </button>
           </div>
@@ -436,7 +528,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
           </div>
         </div>
         <div class="lg:col-span-7">
-          <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">Acerca de Nosotros</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Acerca de Nosotros</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white mt-2 mb-4">
             Infraestructura terrestre diseñada para precisión empresarial
           </h2>
@@ -448,15 +540,15 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <p class="num-tabular text-2xl font-bold text-rose-600 dark:text-rose-400">+45</p>
+              <p class="num-tabular text-2xl font-bold text-sky-600 dark:text-sky-400">+45</p>
               <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Unidades activas</p>
             </div>
             <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <p class="num-tabular text-2xl font-bold text-rose-600 dark:text-rose-400">98.4%</p>
+              <p class="num-tabular text-2xl font-bold text-sky-600 dark:text-sky-400">98.4%</p>
               <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Puntualidad real</p>
             </div>
             <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <p class="num-tabular text-2xl font-bold text-rose-600 dark:text-rose-400"><?= count($terminales) ?: 4 ?></p>
+              <p class="num-tabular text-2xl font-bold text-sky-600 dark:text-sky-400"><?= count($terminales) ?: 4 ?></p>
               <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Terminales propias</p>
             </div>
             <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -472,7 +564,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     <section id="organigrama" class="py-16 lg:py-20 px-4 sm:px-6 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
       <div class="max-w-7xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-8">
-          <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">Estructura Corporativa</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Estructura Corporativa</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white mt-2">Organigrama Interactivo</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
             Filtra por departamento o haz clic en cada integrante para consultar su correo corporativo desde MySQL.
@@ -481,12 +573,12 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
 
         <div class="flex flex-wrap justify-center gap-2 mb-10" id="orgFiltros" role="group" aria-label="Filtrar organigrama por departamento">
           <button type="button" data-dep="ALL" aria-pressed="true"
-                  class="org-filter-btn btn-tactile px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white border border-rose-600">
+                  class="org-filter-btn btn-tactile px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white border border-sky-600">
             Todos (<?= count($miembros) ?>)
           </button>
           <?php foreach ($departamentos as $dep): ?>
             <button type="button" data-dep="<?= e($dep) ?>" aria-pressed="false"
-                    class="org-filter-btn btn-tactile px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-rose-500">
+                    class="org-filter-btn btn-tactile px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-500">
               <?= e($dep) ?>
             </button>
           <?php endforeach; ?>
@@ -495,12 +587,12 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
         <?php if ($director !== null): ?>
           <div class="flex flex-col items-center tilt-stage">
             <button type="button"
-                    class="org-card tilt-card btn-tactile w-full max-w-sm text-left p-5 rounded-xl bg-slate-950 text-white border-2 border-rose-600"
+                    class="org-card tilt-card btn-tactile w-full max-w-sm text-left p-5 rounded-xl bg-slate-950 text-white border-2 border-sky-600"
                     data-dep="<?= e($director['departamento']) ?>"
                     data-nombre="<?= e($director['nombre']) ?>"
                     data-puesto="<?= e($director['puesto']) ?>"
                     data-correo="<?= e($director['correo']) ?>">
-              <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded bg-rose-600 text-white mb-2">
+              <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded bg-sky-600 text-white mb-2">
                 Nivel 1 • <?= e($director['departamento']) ?>
               </span>
               <h3 class="text-base font-bold"><?= e($director['nombre']) ?></h3>
@@ -515,7 +607,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-2 tilt-stage">
           <?php foreach ($equipoOperativo as $m): ?>
             <button type="button"
-                    class="org-card tilt-card btn-tactile text-left p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-rose-500"
+                    class="org-card tilt-card btn-tactile text-left p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500"
                     data-dep="<?= e($m['departamento']) ?>"
                     data-nombre="<?= e($m['nombre']) ?>"
                     data-puesto="<?= e($m['puesto']) ?>"
@@ -524,7 +616,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
                 <?= e($m['departamento']) ?>
               </span>
               <h3 class="text-base font-bold text-slate-900 dark:text-white"><?= e($m['nombre']) ?></h3>
-              <p class="text-sm text-rose-600 dark:text-rose-400 font-medium mt-0.5"><?= e($m['puesto']) ?></p>
+              <p class="text-sm text-sky-600 dark:text-sky-400 font-medium mt-0.5"><?= e($m['puesto']) ?></p>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-2"><?= e($m['correo']) ?></p>
             </button>
           <?php endforeach; ?>
@@ -533,11 +625,11 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
         <div id="orgDetalle" aria-live="polite" class="mt-8 p-5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hidden">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p class="text-xs font-semibold uppercase text-rose-600 dark:text-rose-400" id="orgDetDep"></p>
+              <p class="text-xs font-semibold uppercase text-sky-600 dark:text-sky-400" id="orgDetDep"></p>
               <h4 class="text-lg font-bold text-slate-900 dark:text-white" id="orgDetNombre"></h4>
               <p class="text-sm text-slate-600 dark:text-slate-300" id="orgDetPuesto"></p>
             </div>
-            <a id="orgDetMail" href="#" class="btn-tactile px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">
+            <a id="orgDetMail" href="#" class="btn-tactile px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">
               Contactar por Correo
             </a>
           </div>
@@ -548,25 +640,25 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     <!-- 5. MISIÓN, VISIÓN Y VALORES -->
     <section id="identidad" class="py-16 lg:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">Filosofía Empresarial</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Filosofía Empresarial</span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white mt-2">Misión, Visión y Valores</h2>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6 tilt-stage">
         <div class="tilt-card p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h3 class="text-lg font-bold text-rose-600 dark:text-rose-400 mb-3">Misión</h3>
+          <h3 class="text-lg font-bold text-sky-600 dark:text-sky-400 mb-3">Misión</h3>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Brindar soluciones de transporte terrestre seguro, puntual y confortable en la región del Pacífico mexicano, impulsando la movilidad de personas y mercancías con tecnología operativa confiable.
           </p>
         </div>
         <div class="tilt-card p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h3 class="text-lg font-bold text-rose-600 dark:text-rose-400 mb-3">Visión</h3>
+          <h3 class="text-lg font-bold text-sky-600 dark:text-sky-400 mb-3">Visión</h3>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Consolidarnos como la línea de transporte regional líder del noroeste y occidente de México, reconocida por su excelencia operativa, transformación digital y eficiencia energética.
           </p>
         </div>
         <div class="tilt-card p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h3 class="text-lg font-bold text-rose-600 dark:text-rose-400 mb-3">Valores</h3>
+          <h3 class="text-lg font-bold text-sky-600 dark:text-sky-400 mb-3">Valores</h3>
           <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
             <li><strong>Seguridad:</strong> Protocolos estrictos de mantenimiento preventivo.</li>
             <li><strong>Puntualidad:</strong> Cumplimiento medible en cada salida.</li>
@@ -581,7 +673,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     <section id="servicios" class="py-16 lg:py-20 px-4 sm:px-6 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
       <div class="max-w-7xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">Flota y Divisiones de Servicio</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Flota y Divisiones de Servicio</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white mt-2">
             Unidades Reales, Capacidad Técnica y Servicios
           </h2>
@@ -604,7 +696,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
               </div>
 
               <div class="p-5 flex-1 flex flex-col">
-                <span class="inline-block self-start px-2 py-0.5 text-[11px] font-semibold rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 mb-2">
+                <span class="inline-block self-start px-2 py-0.5 text-[11px] font-semibold rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 mb-2">
                   <?= e((string)$u['tipo_servicio']) ?>
                 </span>
                 <h3 class="font-display text-base font-bold text-slate-950 dark:text-white mb-2"><?= e((string)$u['modelo']) ?></h3>
@@ -630,7 +722,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
 
                 <button type="button"
                         data-select-servicio="<?= e((string)$u['tipo_servicio']) ?>"
-                        class="btn-elegir-servicio btn-tactile w-full py-2.5 px-3 rounded-lg bg-slate-950 dark:bg-rose-600 hover:bg-rose-600 dark:hover:bg-rose-500 text-white text-xs font-semibold">
+                        class="btn-elegir-servicio btn-tactile w-full py-2.5 px-3 rounded-lg bg-slate-950 dark:bg-sky-600 hover:bg-sky-600 dark:hover:bg-sky-500 text-white text-xs font-semibold">
                   Cotizar <?= e((string)$u['tipo_servicio']) ?>
                 </button>
               </div>
@@ -664,7 +756,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
             <tbody id="tablaRutas" class="divide-y divide-slate-200 dark:divide-slate-800">
               <?php foreach ($rutas as $r): ?>
                 <tr class="fila-ruta hover:bg-slate-50 dark:hover:bg-slate-900">
-                  <td class="num-tabular py-3 px-4 font-semibold text-rose-600 dark:text-rose-400"><?= e($r['codigo']) ?></td>
+                  <td class="num-tabular py-3 px-4 font-semibold text-sky-600 dark:text-sky-400"><?= e($r['codigo']) ?></td>
                   <td class="py-3 px-4 font-medium"><?= e($r['origen']) ?> - <?= e($r['destino']) ?></td>
                   <td class="py-3 px-4">
                     <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
@@ -687,7 +779,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     <section id="cotizador" class="py-16 lg:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">Cotización Instantánea</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Cotización Instantánea</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white mt-2 mb-4">
             Calcula tu servicio y recibe tu cotización oficial por correo
           </h2>
@@ -716,7 +808,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
               </div>
               <div class="pt-3 border-t border-slate-700 flex justify-between text-base font-bold">
                 <span>Total estimado:</span>
-                <span id="prevTotal" class="num-tabular text-rose-400">$0.00 MXN</span>
+                <span id="prevTotal" class="num-tabular text-sky-400">$0.00 MXN</span>
               </div>
             </div>
           </div>
@@ -788,7 +880,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
 
             <div class="sm:col-span-2">
               <button id="btnCotizar" type="submit"
-                      class="magnetic-btn btn-tactile w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-lg text-sm">
+                      class="magnetic-btn btn-tactile w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm">
                 Generar Cotización y Enviar por Correo
               </button>
             </div>
@@ -825,7 +917,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
                   <?php foreach ($sucursales as $idx => $suc): ?>
                     <button type="button"
                             data-map-url="<?= e($suc['mapa_url']) ?>"
-                            class="btn-mapa btn-tactile px-3 py-1 rounded text-xs font-medium <?= $idx === 0 ? 'bg-rose-600 text-white' : 'bg-slate-950 text-slate-300 border border-slate-700' ?>">
+                            class="btn-mapa btn-tactile px-3 py-1 rounded text-xs font-medium <?= $idx === 0 ? 'bg-sky-600 text-white' : 'bg-slate-950 text-slate-300 border border-slate-700' ?>">
                       <?= e($suc['nombre']) ?>
                     </button>
                   <?php endforeach; ?>
@@ -876,7 +968,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
                         class="w-full px-3 py-2 text-sm rounded-lg bg-slate-950 border border-slate-700 text-white"></textarea>
             </div>
             <button type="submit"
-                    class="btn-tactile w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-lg text-sm">
+                    class="btn-tactile w-full py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm">
               Enviar Mensaje
             </button>
           </form>
@@ -904,16 +996,16 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
 
       <div id="chatMessages" aria-live="polite" class="p-4 h-72 overflow-y-auto space-y-3 bg-slate-50 dark:bg-slate-950 text-xs">
         <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
-          <strong class="block text-rose-600 dark:text-sky-400 mb-1">Asistente Rutas del Pacífico</strong>
+          <strong class="block text-sky-600 dark:text-sky-400 mb-1">Asistente Rutas del Pacífico</strong>
           Hola, bienvenido. Pregúntame sobre horarios, tarifas, paquetería, renta de unidades o escribe "hablar con asesor".
         </div>
       </div>
 
       <div class="px-3 py-2 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
-        <button type="button" class="chat-quick btn-tactile px-2 py-1 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-rose-600 hover:text-white" data-q="¿Cuáles son sus tarifas?">Tarifas</button>
-        <button type="button" class="chat-quick btn-tactile px-2 py-1 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-rose-600 hover:text-white" data-q="Horarios de salida">Horarios</button>
-        <button type="button" class="chat-quick btn-tactile px-2 py-1 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-rose-600 hover:text-white" data-q="Información de paquetería">Paquetería</button>
-        <button type="button" class="chat-quick btn-tactile px-2 py-1 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-rose-600 hover:text-white" data-q="Quiero hablar con asesor">Asesor</button>
+        <button type="button" class="chat-quick btn-tactile px-2 py-1 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white" data-q="¿Cuáles son sus tarifas?">Tarifas</button>
+        <button type="button" class="chat-quick btn-tactile px-2 py-1 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white" data-q="Horarios de salida">Horarios</button>
+        <button type="button" class="chat-quick btn-tactile px-2 py-1 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white" data-q="Información de paquetería">Paquetería</button>
+        <button type="button" class="chat-quick btn-tactile px-2 py-1 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white" data-q="Quiero hablar con asesor">Asesor</button>
       </div>
 
       <form id="formChatWidget" class="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-2">
@@ -924,7 +1016,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
           <label class="sr-only" for="chatInput">Tu consulta</label>
           <input id="chatInput" type="text" required placeholder="Escribe tu consulta..."
                  class="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
-          <button type="submit" class="btn-tactile px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">
+          <button type="submit" class="btn-tactile px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">
             Enviar
           </button>
         </div>
@@ -932,7 +1024,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     </div>
 
     <button id="chatToggleBtn" type="button" aria-expanded="false" aria-controls="chatPanel"
-            class="pointer-events-auto btn-tactile flex items-center gap-2 px-4 py-3 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-lg">
+            class="pointer-events-auto btn-tactile flex items-center gap-2 px-4 py-3 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-lg">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
       </svg>
@@ -940,6 +1032,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     </button>
   </div>
 
+  <script type="module" src="assets/scrollytelling_engine.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

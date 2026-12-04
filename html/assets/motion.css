@@ -50,10 +50,51 @@ h1, h2, h3, .font-display {
 }
 .btn-tactile:active { transform: scale(0.97); }
 
-/* Hero 3D Parallax layer */
-.hero-bg-3d {
-  transition: transform 280ms var(--ease-out);
-  will-change: transform;
+/* ================= SCROLLYTELLING 3D HUD (5 ACTOS) ================= */
+.scrolly-act {
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    visibility 0ms linear 200ms;
+}
+
+.scrolly-act[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    visibility 0ms linear 0ms;
+}
+
+.chapter-pill {
+  padding: 6px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.chapter-pill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.chapter-pill[data-active="true"] {
+  background: #38bdf8;
+  color: #060b14;
 }
 
 /* Tarjetas 3D reactivas al cursor */
@@ -83,7 +124,7 @@ h1, h2, h3, .font-display {
   .tilt-card:hover::after { opacity: 1; }
 }
 
-/* Popover de chat */
+/* Popover de chat anclado al disparador */
 .chat-popover {
   transform-origin: bottom right;
   opacity: 0;
@@ -136,32 +177,20 @@ h1, h2, h3, .font-display {
   100% { transform: scale(2.1); opacity: 0; }
 }
 
-.hero-stagger {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: rpReveal 280ms var(--ease-out) forwards;
-}
-.hero-stagger-1 { animation-delay: 0ms; }
-.hero-stagger-2 { animation-delay: 45ms; }
-.hero-stagger-3 { animation-delay: 85ms; }
-.hero-stagger-4 { animation-delay: 120ms; }
-@keyframes rpReveal { to { opacity: 1; transform: translateY(0); } }
-
 .chat-bubble-enter {
   opacity: 0;
   transform: translateY(6px);
   animation: rpReveal 200ms var(--ease-out) forwards;
 }
+@keyframes rpReveal { to { opacity: 1; transform: translateY(0); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
-  .hero-stagger, .chat-bubble-enter {
-    transform: none;
-    animation: rpFadeOnly 180ms ease forwards;
-    animation-delay: 0ms !important;
+  .scrolly-act,
+  .chat-bubble-enter {
+    transform: none !important;
   }
   .corridor-flow, .hub-pulse { animation: none; }
-  .btn-tactile:active, .tilt-card, .hero-bg-3d { transform: none !important; }
+  .btn-tactile:active, .tilt-card { transform: none !important; }
   .chat-popover, .mobile-drawer { transform: none; }
-  @keyframes rpFadeOnly { from { opacity: 0; } to { opacity: 1; } }
 }
