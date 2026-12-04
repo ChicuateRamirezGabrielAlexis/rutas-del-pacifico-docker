@@ -7,7 +7,7 @@ USE rutas_pacifico;
 CREATE TABLE IF NOT EXISTS cotizaciones (
   id INT NOT NULL AUTO_INCREMENT,
   folio VARCHAR(28) NOT NULL,
-  tipo_servicio ENUM('Transporte Ejecutivo','Primera Clase','Paquetería y Logística','Renta de Unidades') NOT NULL,
+  tipo_servicio VARCHAR(80) NOT NULL,
   ruta_id INT NULL,
   cliente_nombre VARCHAR(120) NOT NULL,
   cliente_correo VARCHAR(120) NOT NULL,
