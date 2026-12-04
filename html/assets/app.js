@@ -1,11 +1,14 @@
-// Lógica frontend ES6+ para Rutas del Pacífico (con transiciones origin-aware y accesibilidad ARIA)
+// Lógica frontend ES6+ para Rutas del Pacífico (3D tilt cursor, mapa animado, organigrama, cotizador SMTP y chat)
 (function () {
   'use strict';
 
   const fmtMxn = (val) =>
     '$' + Number(val || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
 
-  // 1. Modo claro / oscuro persistente (localStorage + aria-pressed)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1. Modo claro / oscuro persistente
   const themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
     themeToggle.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')));
@@ -16,7 +19,7 @@
     });
   }
 
-  // Menú móvil con data-open y aria-expanded
+  // Menú móvil
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   function setMobileMenu(open) {
@@ -25,15 +28,118 @@
     mobileMenuBtn.setAttribute('aria-expanded', String(open));
   }
   if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener('click', () => {
-      setMobileMenu(mobileMenu.dataset.open !== 'true');
+    mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.dataset.open !== 'true'));
+    mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMobileMenu(false)));
+  }
+
+  // 2. Efecto 3D Tilt + Spotlight reactivo al cursor en tarjetas (.tilt-card) y botones magnéticos (.magnetic-btn)
+  if (!prefersReduced && hasFinePointer) {
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotY = (x - 0.5) * 9;
+        const rotX = (0.5 - y) * 9;
+        card.style.setProperty('--mx', `${Math.round(x * 100)}%`);
+        card.style.setProperty('--my', `${Math.round(y * 100)}%`);
+        card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
     });
-    mobileMenu.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => setMobileMenu(false));
+
+    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = 'translate3d(0, 0, 0)';
+      });
     });
   }
 
-  // 2. Organigrama interactivo (filtro por departamento + detalle)
+  // 3. Mapa interactivo animado de operaciones del Corredor Pacífico
+  const hubsData = {
+    mochis: {
+      ciudad: 'Los Mochis, Sinaloa',
+      codigo: 'HUB-LMM',
+      rutas: 'RP-204 (Culiacán), RP-412 (Guadalajara)',
+      flota: 'Irizar i8 (42 plazas) · Freightliner Carga (14.5t)',
+      salidas: '07:00, 12:00, 18:30 y 21:00 hrs',
+      telemetria: 'GPS Activo · 98.1% puntualidad · Conexión Norte',
+      servicio: 'Transporte Ejecutivo',
+    },
+    culiacan: {
+      ciudad: 'Culiacán, Sinaloa',
+      codigo: 'HUB-CUL',
+      rutas: 'RP-101 (Mazatlán), RP-204 (Los Mochis)',
+      flota: 'Irizar i8 (42 plazas) · Sprinter Express',
+      salidas: 'Cada 2 horas de 06:30 a 19:00 hrs',
+      telemetria: 'Centro Operativo Tres Ríos · Monitoreo 24/7',
+      servicio: 'Transporte Ejecutivo',
+    },
+    mazatlan: {
+      ciudad: 'Mazatlán, Sinaloa (Matriz)',
+      codigo: 'HUB-MZT',
+      rutas: 'RP-101 (Culiacán), RP-105 (GDL), RP-308 (Tepic)',
+      flota: 'Irizar i8 · Volvo 9800 DD · Marcopolo Charter (46p)',
+      salidas: '05:00 a 23:30 hrs · Despacho continuo',
+      telemetria: 'Torre Central GPS · +45 unidades monitoreadas',
+      servicio: 'Primera Clase',
+    },
+    tepic: {
+      ciudad: 'Tepic, Nayarit',
+      codigo: 'HUB-TPQ',
+      rutas: 'RP-308 (Mazatlán), conexión Occidente',
+      flota: 'Marcopolo Paradiso (46 plazas) · Paquetería Ocurre',
+      salidas: '09:00, 15:00 y 20:00 hrs',
+      telemetria: 'Punto de enlace Sierra-Costa · GPS Activo',
+      servicio: 'Paquetería y Logística',
+    },
+    guadalajara: {
+      ciudad: 'Guadalajara, Jalisco',
+      codigo: 'HUB-GDL',
+      rutas: 'RP-105 (Mazatlán), RP-412 (Los Mochis)',
+      flota: 'Volvo 9800 DD (36 plazas) · Carga Consolidada',
+      salidas: '08:00, 18:30, 21:30 y 23:00 hrs',
+      telemetria: 'Módulo Zapopan · Distribución Occidente',
+      servicio: 'Primera Clase',
+    },
+  };
+
+  const hubBtns = document.querySelectorAll('.corridor-hub-btn');
+  function selectHub(key) {
+    const info = hubsData[key];
+    if (!info) return;
+    document.getElementById('hubCode').textContent = info.codigo;
+    document.getElementById('hubCity').textContent = info.ciudad;
+    document.getElementById('hubRoutes').textContent = info.rutas;
+    document.getElementById('hubFleet').textContent = info.flota;
+    document.getElementById('hubSchedule').textContent = info.salidas;
+    document.getElementById('hubTelemetry').textContent = info.telemetria;
+    const cta = document.getElementById('hubQuoteBtn');
+    if (cta) cta.dataset.selectServicio = info.servicio;
+
+    document.querySelectorAll('button.corridor-hub-btn').forEach((b) => {
+      const active = b.dataset.hub === key;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('bg-rose-600', active);
+      b.classList.toggle('text-white', active);
+      b.classList.toggle('border-rose-600', active);
+      b.classList.toggle('bg-slate-900', !active);
+      b.classList.toggle('text-slate-200', !active);
+      b.classList.toggle('border-slate-700', !active);
+    });
+  }
+  hubBtns.forEach((btn) => btn.addEventListener('click', () => selectHub(btn.dataset.hub)));
+  if (hubBtns.length) selectHub('mazatlan');
+
+  // 4. Organigrama interactivo (filtro + detalle)
   const orgBtns = document.querySelectorAll('.org-filter-btn');
   const orgCards = document.querySelectorAll('.org-card');
   const orgDetalle = document.getElementById('orgDetalle');
@@ -43,12 +149,12 @@
       const dep = btn.dataset.dep;
       orgBtns.forEach((b) => {
         b.setAttribute('aria-pressed', 'false');
-        b.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+        b.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
         b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
       });
       btn.setAttribute('aria-pressed', 'true');
       btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
-      btn.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+      btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
 
       orgCards.forEach((card) => {
         const match = dep === 'ALL' || card.dataset.dep === dep;
@@ -70,7 +176,7 @@
     });
   });
 
-  // 3. Filtro de rutas (sin animación: interacción frecuente = respuesta instantánea)
+  // 5. Filtro de rutas (respuesta instantánea 0ms)
   const filtroRuta = document.getElementById('filtroRuta');
   if (filtroRuta) {
     filtroRuta.addEventListener('input', () => {
@@ -81,7 +187,7 @@
     });
   }
 
-  // 4. Cotizador en tiempo real + envío SMTP/MySQL
+  // 6. Cotizador en tiempo real + envío SMTP/MySQL
   const cotServicio = document.getElementById('cotServicio');
   const cotRuta = document.getElementById('cotRuta');
   const cotCantidad = document.getElementById('cotCantidad');
@@ -128,7 +234,7 @@
 
   document.querySelectorAll('.btn-elegir-servicio').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (cotServicio) {
+      if (cotServicio && btn.dataset.selectServicio) {
         cotServicio.value = btn.dataset.selectServicio;
         updateQuotePreview();
       }
@@ -143,7 +249,7 @@
       const btn = document.getElementById('btnCotizar');
       const box = document.getElementById('msgCotizador');
       btn.disabled = true;
-      btn.textContent = 'Procesando cotización...';
+      btn.textContent = 'Procesando cotización y envío...';
 
       try {
         const data = Object.fromEntries(new FormData(formCotizador));
@@ -172,7 +278,7 @@
           box.classList.add('bg-red-50', 'dark:bg-red-950', 'border-red-300', 'text-red-800', 'dark:text-red-200');
           box.textContent = json.error || 'No se pudo procesar la cotización.';
         }
-      } catch (err) {
+      } catch (_) {
         box.classList.remove('hidden');
         box.classList.add('bg-red-50', 'border-red-300', 'text-red-800');
         box.textContent = 'Error de comunicación con el servidor.';
@@ -183,20 +289,18 @@
     });
   }
 
-  // 5. Selector de mapas de sucursales + Formulario de contacto
+  // 7. Mapas de sucursales + Formulario de contacto
   const mapaFrame = document.getElementById('mapaSucursal');
   const mapBtns = document.querySelectorAll('.btn-mapa');
   mapBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (mapaFrame && btn.dataset.mapUrl) {
-        mapaFrame.src = btn.dataset.mapUrl;
-      }
+      if (mapaFrame && btn.dataset.mapUrl) mapaFrame.src = btn.dataset.mapUrl;
       mapBtns.forEach((b) => {
-        b.classList.remove('bg-sky-600', 'text-white');
+        b.classList.remove('bg-rose-600', 'text-white');
         b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
       });
       btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
-      btn.classList.add('bg-sky-600', 'text-white');
+      btn.classList.add('bg-rose-600', 'text-white');
     });
   });
 
@@ -225,7 +329,7 @@
     });
   }
 
-  // 6. Widget flotante de chat en vivo (origin-aware popover + Escape para cerrar)
+  // 8. Widget flotante de chat en vivo
   const chatToggleBtn = document.getElementById('chatToggleBtn');
   const chatCloseBtn = document.getElementById('chatCloseBtn');
   const chatPanel = document.getElementById('chatPanel');
@@ -256,10 +360,10 @@
     const div = document.createElement('div');
     const isClient = sender === 'cliente';
     div.className = isClient
-      ? 'chat-bubble-enter ml-6 p-3 rounded-lg bg-sky-600 text-white'
+      ? 'chat-bubble-enter ml-6 p-3 rounded-lg bg-rose-600 text-white'
       : 'chat-bubble-enter mr-6 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200';
     const strong = document.createElement('strong');
-    strong.className = isClient ? 'block text-sky-100 mb-0.5' : 'block text-sky-600 dark:text-sky-400 mb-0.5';
+    strong.className = isClient ? 'block text-rose-100 mb-0.5' : 'block text-rose-600 dark:text-sky-400 mb-0.5';
     strong.textContent = author;
     const p = document.createElement('p');
     p.textContent = text;
@@ -279,14 +383,11 @@
         json.mensajes.forEach((m) => appendChatBubble(m.remitente, m.nombre_usuario, m.mensaje));
       }
     } catch (_) {
-      // Silencioso si no hay conexión previa
     }
   }
 
   if (chatToggleBtn && chatPanel) {
-    chatToggleBtn.addEventListener('click', () => {
-      setChatOpen(chatPanel.dataset.open !== 'true');
-    });
+    chatToggleBtn.addEventListener('click', () => setChatOpen(chatPanel.dataset.open !== 'true'));
   }
   if (chatCloseBtn) {
     chatCloseBtn.addEventListener('click', () => setChatOpen(false));

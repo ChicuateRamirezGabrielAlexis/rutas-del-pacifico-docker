@@ -48,9 +48,12 @@ final class SmtpMailer
         $host       = (string)$this->config['host'];
         $port       = (int)($this->config['port'] ?? 587);
         $encryption = strtolower((string)($this->config['encryption'] ?? 'tls'));
-        $username   = (string)$this->config['username'];
+        $username   = trim((string)$this->config['username']);
         $password   = (string)$this->config['password'];
-        $fromEmail  = (string)($this->config['from_email'] ?: $username);
+        if (str_contains(strtolower($host), 'gmail.com')) {
+            $password = str_replace(' ', '', $password);
+        }
+        $fromEmail  = trim((string)($this->config['from_email'] ?: $username));
         $fromName   = (string)($this->config['from_name'] ?: 'Rutas del Pacífico');
 
         $remote = ($encryption === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port;
