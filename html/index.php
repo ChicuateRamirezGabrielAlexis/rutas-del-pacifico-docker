@@ -101,7 +101,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Rutas del Pacífico: transporte ejecutivo, primera clase, paquetería empresarial y renta privada de unidades entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara con monitoreo satelital 24/7." />
-  <title>Rutas del Pacífico | Transporte Ejecutivo y Logística 3D</title>
+  <title>Rutas del Pacífico | Transporte Ejecutivo y Logística</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23060b14'/%3E%3Cpath d='M9 28C14 19 21 17 26 20C29 22 31 19 32 13' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='9' cy='28' r='2.8' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='13' r='2.8' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -113,17 +113,19 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            }
           }
         }
-      }
-    };
+      };
+    }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -209,139 +211,141 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
   <?php endif; ?>
 
   <main id="main-content">
-    <!-- 1. INICIO: EXPERIENCIA SCROLLYTELLING 3D EN 5 ACTOS (400vh STICKY) -->
+    <!-- 1. INICIO: EXPERIENCIA SCROLLYTELLING FOTORREALISTA EN 5 ESCENAS (400vh STICKY) -->
     <section id="inicio" class="relative h-[400vh] bg-[#060B14] text-white border-b border-slate-800"
-             data-active-act="0" data-render-engine="boot" aria-label="Experiencia interactiva 3D Rutas del Pacífico">
+             data-active-act="0" data-render-engine="boot" data-theme="dark" aria-label="Experiencia cinematográfica Rutas del Pacífico">
       <div id="scrollyViewport" class="sticky top-[60px] h-[calc(100dvh-60px)] w-full overflow-hidden">
-        <!-- Host del lienzo WebGL Three.js / Fallback Canvas 2D HD -->
+        <!-- Lienzo Canvas 2D HD fotorrealista (100% local en assets/renders/ y assets/frames/) -->
         <div id="scrollyCanvasHost" class="absolute inset-0 z-0"></div>
+        <!-- Velo lateral sutil para contraste editorial del HUD sin tapar el sujeto principal -->
+        <div class="scrolly-scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
 
-        <!-- HUD Superior Minimalista (telemetría + contador de acto + progreso) -->
-        <div class="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between gap-3 text-[11px] font-semibold tracking-wider uppercase">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#060B14]/80 text-sky-400 border border-slate-700/80 backdrop-blur max-w-full truncate">
+        <!-- HUD Superior Minimalista (telemetría + contador de escena + progreso) -->
+        <div class="scrolly-top-hud relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 pt-3 sm:pt-6 flex items-center justify-between gap-3 text-[11px] font-semibold tracking-wider uppercase">
+          <div class="scrolly-pill-bar inline-flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur max-w-full truncate">
             <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
-            <span id="scrollyTelemetryTag" class="num-tabular truncate">GPS 24/7 • CORREDOR PACÍFICO • 98.4% PUNTUALIDAD</span>
+            <span id="scrollyTelemetryTag" class="scrolly-eyebrow num-tabular truncate">GPS 24/7 • CORREDOR PACÍFICO • 98.4% PUNTUALIDAD</span>
           </div>
-          <div class="hidden sm:flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#060B14]/80 text-slate-200 border border-slate-700/80 backdrop-blur num-tabular shrink-0">
-            <span id="scrollyActCounter">ACTO 01 / 05</span>
-            <span class="w-20 h-1 rounded-full bg-slate-700 overflow-hidden">
-              <span id="scrollyProgressBar" class="block h-full bg-sky-400 origin-left" style="transform: scaleX(0.2);"></span>
+          <div class="scrolly-pill-bar hidden sm:flex items-center gap-3 px-3.5 py-1.5 rounded-full backdrop-blur num-tabular shrink-0">
+            <span id="scrollyActCounter">ESCENA 01 / 05</span>
+            <span class="scrolly-progress-track w-20 h-1 rounded-full overflow-hidden">
+              <span id="scrollyProgressBar" class="block h-full bg-sky-400 origin-left" style="transform: scaleX(0.06);"></span>
             </span>
-            <span id="scrollyEngineBadge" class="text-[10px] text-sky-400">3D</span>
+            <span id="scrollyEngineBadge" class="scrolly-eyebrow text-[10px]">HD</span>
           </div>
         </div>
 
-        <!-- Capas Narrativas de los 5 Actos -->
-        <div class="absolute inset-0 z-10 pointer-events-none flex items-start sm:items-center pt-16 sm:pt-0">
-          <div class="max-w-7xl mx-auto w-full px-4 sm:px-6">
-            <div class="relative min-h-[260px] sm:min-h-[300px]">
+        <!-- Capas Narrativas de las 5 Escenas -->
+        <div class="scrolly-card-layer absolute inset-0 z-10 pointer-events-none flex items-start sm:items-center pt-14 sm:pt-0">
+          <div class="scrolly-card-wrap max-w-7xl mx-auto w-full px-4 sm:px-6">
+            <div class="scrolly-card-stack relative min-h-[240px] sm:min-h-[300px]">
 
-              <!-- ACTO 01 (0%-20%): Panorámica en carretera -->
-              <div class="scrolly-act max-w-[540px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/80 dark:bg-[#060B14]/85 border border-slate-700/70 backdrop-blur"
+              <!-- ESCENA 01 (0%-20%): Panorámica en carretera costera del Pacífico -->
+              <div class="scrolly-act scrolly-card max-w-[520px] p-4 sm:p-7 rounded-2xl backdrop-blur"
                    data-act="0" data-active="true" aria-hidden="false">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">01 • Corredor del Pacífico</span>
-                <h1 class="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.08] tracking-tight text-white mb-3">
+                <span class="scrolly-eyebrow inline-block text-[11px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">01 • Corredor del Pacífico</span>
+                <h1 class="scrolly-title font-display text-xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.08] tracking-tight mb-2.5 sm:mb-3">
                   Transporte ejecutivo y logística de precisión
                 </h1>
-                <p class="text-slate-300 text-xs sm:text-base leading-relaxed mb-5">
+                <p class="scrolly-copy text-xs sm:text-base leading-relaxed mb-4 sm:mb-5">
                   Operamos transporte ejecutivo, primera clase, paquetería empresarial y renta privada de unidades entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara con monitoreo satelital 24/7.
                 </p>
                 <div class="flex flex-wrap gap-2.5">
-                  <a href="#cotizador" class="magnetic-btn btn-tactile px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold">
+                  <a href="#cotizador" class="magnetic-btn btn-tactile px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold">
                     Cotizar con Envío a Correo
                   </a>
-                  <a href="#red-en-vivo" class="magnetic-btn btn-tactile px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold border border-slate-700">
+                  <a href="#red-en-vivo" class="scrolly-btn-secondary magnetic-btn btn-tactile px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold">
                     Ver Mapa de Operaciones
                   </a>
                 </div>
               </div>
 
-              <!-- ACTO 02 (20%-40%): Modo Rayos X / Holograma Wireframe Cian -->
-              <div class="scrolly-act max-w-[500px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/85 border border-sky-400/40 backdrop-blur"
+              <!-- ESCENA 02 (20%-40%): Vista técnica trasera/lateral con escaneo digital y telemetría -->
+              <div class="scrolly-act scrolly-card max-w-[490px] p-4 sm:p-7 rounded-2xl backdrop-blur"
                    data-act="1" data-active="false" aria-hidden="true">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">02 • Escáner Telemetría Wireframe</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-3">
-                  VISIBILIDAD TOTAL DE CARGA Y RUTA
+                <span class="scrolly-eyebrow inline-block text-[11px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">02 • Escaneo Digital y Telemetría GPS</span>
+                <h2 class="scrolly-title font-display text-xl sm:text-3xl font-extrabold leading-tight mb-2.5 sm:mb-3">
+                  VISIBILIDAD TOTAL DE RUTA Y CARGA
                 </h2>
-                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
-                  Sensores internos de temperatura, carga sellada y enlace GPS satelital reportan el estado de cada unidad en tiempo real a nuestro centro de control en Mazatlán.
+                <p class="scrolly-copy text-xs sm:text-sm leading-relaxed mb-4">
+                  Sensores internos de temperatura, compartimento de carga sellado y enlace GPS satelital reportan el estado de cada unidad en tiempo real a nuestro centro de control en Mazatlán.
                 </p>
                 <div class="grid grid-cols-3 gap-2 text-[11px] num-tabular">
-                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
-                    <span class="block text-slate-400">Enlace</span>
-                    <strong class="text-sky-400">GPS 24/7</strong>
+                  <div class="scrolly-metric p-2.5 rounded-lg">
+                    <span class="scrolly-metric-label block">Enlace</span>
+                    <strong class="scrolly-metric-accent">GPS 24/7</strong>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
-                    <span class="block text-slate-400">Sensores</span>
-                    <strong class="text-white">Térmicos</strong>
+                  <div class="scrolly-metric p-2.5 rounded-lg">
+                    <span class="scrolly-metric-label block">Sensores</span>
+                    <strong class="scrolly-metric-value">Térmicos</strong>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
-                    <span class="block text-slate-400">Flota</span>
-                    <strong class="text-emerald-400">Euro VI</strong>
+                  <div class="scrolly-metric p-2.5 rounded-lg">
+                    <span class="scrolly-metric-label block">Flota</span>
+                    <strong class="scrolly-metric-ok">Euro VI</strong>
                   </div>
                 </div>
               </div>
 
-              <!-- ACTO 03 (40%-60%): Zoom interior hacia Código QR -->
-              <div class="scrolly-act max-w-[480px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/85 border border-sky-400/50 backdrop-blur"
+              <!-- ESCENA 03 (40%-60%): Macro interior logístico hacia etiqueta QR y sensor térmico -->
+              <div class="scrolly-act scrolly-card max-w-[470px] p-4 sm:p-7 rounded-2xl backdrop-blur"
                    data-act="2" data-active="false" aria-hidden="true">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">03 • Trazabilidad Digital QR</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-3">
+                <span class="scrolly-eyebrow inline-block text-[11px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">03 • Trazabilidad Digital QR</span>
+                <h2 class="scrolly-title font-display text-xl sm:text-3xl font-extrabold leading-tight mb-2.5 sm:mb-3">
                   Folio RP-2026-8419 verificado en MySQL
                 </h2>
-                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+                <p class="scrolly-copy text-xs sm:text-sm leading-relaxed mb-4">
                   Cada guía y boleto cuenta con código QR digital auditable desde la recolección hasta la entrega final con peso, temperatura y destino sincronizados.
                 </p>
                 <div class="grid grid-cols-2 gap-2 text-xs num-tabular">
-                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
-                    <span class="text-slate-400 block text-[10px]">PESO CARGA</span>
-                    <strong class="text-white">1,480 kg</strong>
+                  <div class="scrolly-metric p-2.5 rounded-lg">
+                    <span class="scrolly-metric-label block text-[10px]">PESO CARGA</span>
+                    <strong class="scrolly-metric-value">1,480 kg</strong>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700">
-                    <span class="text-slate-400 block text-[10px]">TEMPERATURA</span>
-                    <strong class="text-sky-400">18.4 °C</strong>
+                  <div class="scrolly-metric p-2.5 rounded-lg">
+                    <span class="scrolly-metric-label block text-[10px]">TEMPERATURA</span>
+                    <strong class="scrolly-metric-accent">18.4 °C</strong>
                   </div>
-                  <div class="col-span-2 p-2.5 rounded-lg bg-slate-900/90 border border-slate-700 flex justify-between">
-                    <span class="text-slate-400">DESTINO</span>
-                    <strong class="text-emerald-400">Mazatlán → Guadalajara</strong>
+                  <div class="scrolly-metric col-span-2 p-2.5 rounded-lg flex justify-between">
+                    <span class="scrolly-metric-label">DESTINO</span>
+                    <strong class="scrolly-metric-ok">Mazatlán → Guadalajara</strong>
                   </div>
                 </div>
               </div>
 
-              <!-- ACTO 04 (60%-80%): Maqueta Isométrica Intermodal -->
-              <div class="scrolly-act max-w-[520px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/85 border border-slate-700/80 backdrop-blur"
+              <!-- ESCENA 04 (60%-80%): Vista aérea isométrica de centro de distribución y terminal -->
+              <div class="scrolly-act scrolly-card max-w-[510px] p-4 sm:p-7 rounded-2xl backdrop-blur"
                    data-act="3" data-active="false" aria-hidden="true">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">04 • Red Intermodal del Pacífico</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-3">
+                <span class="scrolly-eyebrow inline-block text-[11px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">04 • Red Intermodal del Pacífico</span>
+                <h2 class="scrolly-title font-display text-xl sm:text-3xl font-extrabold leading-tight mb-2.5 sm:mb-3">
                   HUB LOGÍSTICO Y DESPACHO AUTOMATIZADO
                 </h2>
-                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
-                  Terminales propias, patio de contenedores y grúa pórtico sincronizados entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara para salidas sin demoras.
+                <p class="scrolly-copy text-xs sm:text-sm leading-relaxed mb-4">
+                  Terminales propias, patio de maniobras, andenes y grúa pórtico sincronizados entre Mazatlán, Culiacán, Los Mochis, Tepic y Guadalajara para salidas sin demoras.
                 </p>
                 <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-                  <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">Los Mochis</span>
-                  <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">Culiacán</span>
-                  <span class="px-2.5 py-1 rounded bg-sky-500 text-slate-950">Mazatlán Hub</span>
-                  <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">Tepic</span>
-                  <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">Guadalajara</span>
+                  <span class="scrolly-chip px-2.5 py-1 rounded">Los Mochis</span>
+                  <span class="scrolly-chip px-2.5 py-1 rounded">Culiacán</span>
+                  <span class="px-2.5 py-1 rounded bg-sky-500 text-slate-950 font-bold">Mazatlán Hub</span>
+                  <span class="scrolly-chip px-2.5 py-1 rounded">Tepic</span>
+                  <span class="scrolly-chip px-2.5 py-1 rounded">Guadalajara</span>
                 </div>
               </div>
 
-              <!-- ACTO 05 (80%-100%): Primer plano corporativo de flota insignia -->
-              <div class="scrolly-act max-w-[540px] p-5 sm:p-7 rounded-2xl bg-[#060B14]/85 border border-slate-700/80 backdrop-blur"
+              <!-- ESCENA 05 (80%-100%): Toma heroica frontal de flota ejecutiva insignia -->
+              <div class="scrolly-act scrolly-card max-w-[520px] p-4 sm:p-7 rounded-2xl backdrop-blur"
                    data-act="4" data-active="false" aria-hidden="true">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-2">05 • Flota Insignia</span>
-                <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight text-white mb-3">
+                <span class="scrolly-eyebrow inline-block text-[11px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">05 • Flota Insignia</span>
+                <h2 class="scrolly-title font-display text-xl sm:text-4xl font-extrabold leading-tight mb-2.5 sm:mb-3">
                   Tu carga y tu ruta, bajo control total.
                 </h2>
-                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">
+                <p class="scrolly-copy text-xs sm:text-sm leading-relaxed mb-4 sm:mb-5">
                   Explora nuestras unidades reales con especificaciones de capacidad, consulta rutas activas o genera tu cotización oficial con envío directo a tu correo.
                 </p>
                 <div class="flex flex-wrap gap-2.5">
-                  <a href="#cotizador" class="magnetic-btn btn-tactile px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold">
+                  <a href="#cotizador" class="magnetic-btn btn-tactile px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold">
                     Ir al Cotizador
                   </a>
-                  <a href="#servicios" class="magnetic-btn btn-tactile px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold border border-slate-700">
+                  <a href="#servicios" class="scrolly-btn-secondary magnetic-btn btn-tactile px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold">
                     Ver Flota y Capacidades
                   </a>
                 </div>
@@ -351,19 +355,19 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
           </div>
         </div>
 
-        <!-- Dock Inferior de Capítulos 01 a 05 (alineado a la izquierda para no chocar con el botón Chat en móvil) -->
-        <div class="absolute bottom-5 inset-x-0 z-20 pointer-events-none px-4 sm:px-6">
+        <!-- Dock Inferior de Escenas 01 a 05 (alineado a la izquierda para no chocar con el botón Chat en móvil) -->
+        <div class="scrolly-dock-layer absolute bottom-5 inset-x-0 z-20 pointer-events-none px-4 sm:px-6">
           <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-            <nav aria-label="Capítulos de la experiencia 3D"
-                 class="pointer-events-auto inline-flex items-center gap-1 p-1 rounded-full bg-[#060B14]/90 border border-slate-700/80 backdrop-blur shadow-xl">
+            <nav aria-label="Selector de escenas"
+                 class="scrolly-pill-bar pointer-events-auto inline-flex items-center gap-1 p-1 rounded-full backdrop-blur shadow-xl">
               <button type="button" data-chapter-btn="0" data-active="true" aria-pressed="true" class="chapter-pill btn-tactile">01 <span class="hidden md:inline">Corredor</span></button>
-              <button type="button" data-chapter-btn="1" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">02 <span class="hidden md:inline">Rayos X</span></button>
+              <button type="button" data-chapter-btn="1" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">02 <span class="hidden md:inline">Telemetría</span></button>
               <button type="button" data-chapter-btn="2" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">03 <span class="hidden md:inline">QR</span></button>
               <button type="button" data-chapter-btn="3" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">04 <span class="hidden md:inline">Hub</span></button>
               <button type="button" data-chapter-btn="4" data-active="false" aria-pressed="false" class="chapter-pill btn-tactile">05 <span class="hidden md:inline">Flota</span></button>
             </nav>
-            <span class="hidden lg:inline-flex items-center gap-2 mr-44 text-[11px] uppercase tracking-widest text-slate-400">
-              Desliza para recorrer los 5 actos ↓
+            <span class="scrolly-pill-bar hidden lg:inline-flex items-center gap-2 mr-44 px-3 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-widest backdrop-blur">
+              Desliza para recorrer las 5 escenas ↓
             </span>
           </div>
         </div>
@@ -1032,7 +1036,7 @@ $departamentos = array_values(array_unique(array_map(fn($m) => (string)$m['depar
     </button>
   </div>
 
-  <script type="module" src="assets/scrollytelling_engine.js"></script>
+  <script src="assets/frame_scrollytelling.js" defer></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

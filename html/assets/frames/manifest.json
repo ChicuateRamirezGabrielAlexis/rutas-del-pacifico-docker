@@ -1,0 +1,16 @@
+{
+  "totalFrames": 100,
+  "width": 1600,
+  "height": 900,
+  "padLength": 3,
+  "pattern": "assets/frames/frame_{index}.webp",
+  "sourceMode": "from-renders",
+  "keyframeIndexes": [0, 27, 49, 71, 94],
+  "masters": [
+    "assets/renders/scene_01_highway.webp",
+    "assets/renders/scene_02_xray_hud.webp",
+    "assets/renders/scene_03_qr_cargo.webp",
+    "assets/renders/scene_04_intermodal_hub.webp",
+    "assets/renders/scene_05_flagship_fleet.webp"
+  ]
+}
