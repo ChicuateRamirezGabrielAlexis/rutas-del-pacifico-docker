@@ -1,5 +1,6 @@
 # Credenciales, llaves SSH y datos persistentes locales
 html/config/db.php
+html/config/mail.php
 .env
 mysql-data/
 ssh-keys/
