@@ -1,0 +1,167 @@
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ring-accent: #0284c7;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  font-style: normal;
+}
+
+* {
+  font-style: normal !important;
+}
+
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accesibilidad: foco visible de alto contraste */
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ring-accent);
+  outline-offset: 2px;
+}
+
+/* Enlace saltar al contenido principal */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 160ms var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Respuesta táctil Emil Kowalski: propiedades explícitas (nunca transition: all) */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  will-change: transform;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+.card-interactive {
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Popover de chat anclado al disparador (bottom right), nunca desde scale(0) */
+.chat-popover {
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: scale(0.95) translateY(8px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    visibility 0ms linear 160ms;
+}
+
+.chat-popover[data-open="true"] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0ms linear 0ms;
+}
+
+/* Menú móvil anclado arriba */
+.mobile-drawer {
+  transform-origin: top center;
+  opacity: 0;
+  transform: scale(0.98) translateY(-4px);
+  pointer-events: none;
+  display: none;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.mobile-drawer[data-open="true"] {
+  display: block;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+/* Entrada escalonada sutil no bloqueante (delays no uniformes 0 / 45 / 85 / 120ms) */
+.hero-stagger {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: rpReveal 280ms var(--ease-out) forwards;
+}
+
+.hero-stagger-1 { animation-delay: 0ms; }
+.hero-stagger-2 { animation-delay: 45ms; }
+.hero-stagger-3 { animation-delay: 85ms; }
+.hero-stagger-4 { animation-delay: 120ms; }
+
+@keyframes rpReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Burbuja de chat entrante con transición limpia */
+.chat-bubble-enter {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: rpReveal 200ms var(--ease-out) forwards;
+}
+
+/* Accesibilidad: movimiento reducido conserva comprensión por opacidad sin traslación */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .hero-stagger,
+  .chat-bubble-enter {
+    transform: none;
+    animation: rpFadeOnly 180ms ease forwards;
+    animation-delay: 0ms !important;
+  }
+
+  .btn-tactile:active,
+  .card-interactive:hover {
+    transform: none;
+  }
+
+  .chat-popover,
+  .mobile-drawer {
+    transform: none;
+  }
+
+  @keyframes rpFadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

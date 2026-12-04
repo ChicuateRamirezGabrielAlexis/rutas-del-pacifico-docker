@@ -1,30 +1,39 @@
-// Lógica frontend ES6+ para Rutas del Pacífico
+// Lógica frontend ES6+ para Rutas del Pacífico (con transiciones origin-aware y accesibilidad ARIA)
 (function () {
   'use strict';
 
   const fmtMxn = (val) =>
     '$' + Number(val || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
 
-  // 1. Modo claro / oscuro persistente (localStorage)
+  // 1. Modo claro / oscuro persistente (localStorage + aria-pressed)
   const themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')));
     themeToggle.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('rp_theme', isDark ? 'dark' : 'light');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
     });
   }
 
-  // Menú móvil
+  // Menú móvil con data-open y aria-expanded
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
+  function setMobileMenu(open) {
+    if (!mobileMenu || !mobileMenuBtn) return;
+    mobileMenu.dataset.open = open ? 'true' : 'false';
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+  }
   if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenuBtn.addEventListener('click', () => {
+      setMobileMenu(mobileMenu.dataset.open !== 'true');
+    });
     mobileMenu.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      a.addEventListener('click', () => setMobileMenu(false));
     });
   }
 
-  // 2. Organigrama interactivo (filtro por departamento + detalle de tarjeta)
+  // 2. Organigrama interactivo (filtro por departamento + detalle)
   const orgBtns = document.querySelectorAll('.org-filter-btn');
   const orgCards = document.querySelectorAll('.org-card');
   const orgDetalle = document.getElementById('orgDetalle');
@@ -33,11 +42,13 @@
     btn.addEventListener('click', () => {
       const dep = btn.dataset.dep;
       orgBtns.forEach((b) => {
-        b.classList.remove('bg-sky-600', 'text-white');
-        b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+        b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
       });
-      btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
-      btn.classList.add('bg-sky-600', 'text-white');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+      btn.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
 
       orgCards.forEach((card) => {
         const match = dep === 'ALL' || card.dataset.dep === dep;
@@ -59,7 +70,7 @@
     });
   });
 
-  // 3. Filtro de rutas en vivo
+  // 3. Filtro de rutas (sin animación: interacción frecuente = respuesta instantánea)
   const filtroRuta = document.getElementById('filtroRuta');
   if (filtroRuta) {
     filtroRuta.addEventListener('input', () => {
@@ -214,7 +225,7 @@
     });
   }
 
-  // 6. Widget flotante de chat en vivo con persistencia MySQL
+  // 6. Widget flotante de chat en vivo (origin-aware popover + Escape para cerrar)
   const chatToggleBtn = document.getElementById('chatToggleBtn');
   const chatCloseBtn = document.getElementById('chatCloseBtn');
   const chatPanel = document.getElementById('chatPanel');
@@ -230,13 +241,23 @@
   }
   let chatLoaded = false;
 
+  function setChatOpen(open) {
+    if (!chatPanel || !chatToggleBtn) return;
+    chatPanel.dataset.open = open ? 'true' : 'false';
+    chatToggleBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      loadChatHistory();
+      chatInput?.focus();
+    }
+  }
+
   function appendChatBubble(sender, author, text) {
     if (!chatMessages) return;
     const div = document.createElement('div');
     const isClient = sender === 'cliente';
     div.className = isClient
-      ? 'ml-6 p-3 rounded-lg bg-sky-600 text-white'
-      : 'mr-6 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200';
+      ? 'chat-bubble-enter ml-6 p-3 rounded-lg bg-sky-600 text-white'
+      : 'chat-bubble-enter mr-6 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200';
     const strong = document.createElement('strong');
     strong.className = isClient ? 'block text-sky-100 mb-0.5' : 'block text-sky-600 dark:text-sky-400 mb-0.5';
     strong.textContent = author;
@@ -264,16 +285,18 @@
 
   if (chatToggleBtn && chatPanel) {
     chatToggleBtn.addEventListener('click', () => {
-      chatPanel.classList.toggle('hidden');
-      if (!chatPanel.classList.contains('hidden')) {
-        loadChatHistory();
-        chatInput?.focus();
-      }
+      setChatOpen(chatPanel.dataset.open !== 'true');
     });
   }
-  if (chatCloseBtn && chatPanel) {
-    chatCloseBtn.addEventListener('click', () => chatPanel.classList.add('hidden'));
+  if (chatCloseBtn) {
+    chatCloseBtn.addEventListener('click', () => setChatOpen(false));
   }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && chatPanel?.dataset.open === 'true') {
+      setChatOpen(false);
+      chatToggleBtn?.focus();
+    }
+  });
 
   async function sendChatMessage(text) {
     const clean = text.trim();
